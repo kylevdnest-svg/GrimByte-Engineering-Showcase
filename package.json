@@ -1,0 +1,23 @@
+{
+  "name": "grimbyte-engineering-showcase",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "pnpm --filter @ges/web dev",
+    "typecheck": "pnpm -r typecheck",
+    "test": "vitest run",
+    "build": "pnpm --filter @ges/web build",
+    "verify": "pnpm typecheck && pnpm test && pnpm build",
+    "api": "pnpm --filter @ges/api dev",
+    "db:init": "pnpm --filter @ges/api db:init",
+    "test:browser": "node scripts/browser-check.mjs"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.2",
+    "vitest": "^3.2.4",
+    "@types/node": "^22.15.0",
+    "playwright": "1.56.1",
+    "axe-core": "4.10.3"
+  }
+}

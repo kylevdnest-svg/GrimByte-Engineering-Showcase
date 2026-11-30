@@ -1,0 +1,5 @@
+# AI integration architecture (offline demonstration)
+
+This module demonstrates an integration boundary, not live generative AI. `AdviceProvider.suggest` returns unknown data; `requestAdvice` validates input, snapshots the work item, calls the adapter, and validates the output. The built-in provider is deterministic and makes no network requests. It returns a suggested action, rationale and fixture evidence ID. No database mutation or automated action follows.
+
+The browser uses the same core logic as the optional local HTTP API. `POST /api/intelligence/suggest` accepts `{ "itemId": "W-102", "threshold": 5 }` and the public demo operator identity. The endpoint rejects invalid requests and invalid provider output, returning sanitized errors. Only the offline fixture mode is implemented. A real model adapter would require explicit consent for data transfer, timeout and cancellation, provider configuration, rate limits, output evaluation and secure credential storage. Output validation is structural, not a guarantee of semantic correctness.

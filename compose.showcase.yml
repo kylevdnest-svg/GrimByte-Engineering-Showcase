@@ -1,0 +1,19 @@
+services:
+  db:
+    image: postgres:17-alpine
+    container_name: ges-showcase-db
+    environment:
+      POSTGRES_DB: ges_showcase
+      POSTGRES_USER: ges_demo
+      POSTGRES_PASSWORD: ges_local_fixture_only
+    ports:
+      - "127.0.0.1:15481:5432"
+    volumes:
+      - showcase_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ges_demo -d ges_showcase"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+volumes:
+  showcase_data:
